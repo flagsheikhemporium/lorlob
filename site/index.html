@@ -1,0 +1,113 @@
+<!-- 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="兩個 AI 代理人用同一個模型、讀同一份資料辯論，容易流於形式。本專題比較三種讓辯論真的不一樣的做法：換立場、換模型、分資訊。"><title>多代理人辯論機制應用於投資決策</title>
+<script>try{if(localStorage.getItem('ssl-theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#06080c">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/app/icon-192.png">
+<link rel="apple-touch-icon" href="assets/app/icon-192.png">
+<link rel="preload" href="assets/fonts/noto-sans-tc-400-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{
+  --bg:#06080c; --ink:#ece6d8; --dim:rgba(236,230,216,.66); --faint:rgba(236,230,216,.34);
+  --line:rgba(236,230,216,.16); --panel:rgba(10,13,19,.66); --panel2:rgba(236,230,216,.06);
+  --bull:#ff6b3d; --bear:#3fc8ff; --c:#ece6d8; --d:#d4f250; --on-d:#141a00;
+  --serif:"Noto Serif TC","Songti TC","PMingLiU",serif;
+  --sans:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+  color-scheme:dark;
+}
+:root[data-theme=light]{
+  --bg:#f2ede2; --ink:#12161d; --dim:rgba(18,22,29,.72); --faint:rgba(18,22,29,.42);
+  --line:rgba(18,22,29,.18); --panel:rgba(250,247,240,.78); --panel2:rgba(18,22,29,.05);
+  --bull:#d4401a; --bear:#0b78b0; --c:#12161d; --d:#5d7400; --on-d:#fff;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);line-height:1.8;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-underline-offset:.3em}
+:focus-visible{outline:2px solid var(--d);outline-offset:4px}
+html{scrollbar-gutter:stable}
+html,body{background:#06080c;color:#ece6d8;color-scheme:dark}
+:root[data-theme=light],:root[data-theme=light] body{background:#f2ede2;color:#12161d;color-scheme:light}
+.sitenav{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:0 18px;height:48px;padding:0 24px;margin:0;background:rgba(10,13,19,.88);backdrop-filter:blur(12px);border-bottom:1px solid rgba(236,230,216,.16);font:400 13px/20px "Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;box-sizing:border-box}
+.sitenav a{color:rgba(236,230,216,.66);text-decoration:none;border-bottom:2px solid transparent;padding:2px 0;white-space:nowrap}
+.sitenav a:hover{color:#ece6d8}
+.sitenav .sitenav-brand{font:700 12px/20px "JetBrains Mono",Consolas,monospace;letter-spacing:.14em;color:#ece6d8;margin-right:6px;width:144px;flex:none}
+.sitenav a[aria-current=page]{color:#ece6d8;border-bottom-color:#d4f250;font-weight:700}
+:root[data-theme=light] .sitenav{background:rgba(250,247,240,.92);border-bottom-color:rgba(18,22,29,.18)}
+:root[data-theme=light] .sitenav a{color:rgba(18,22,29,.72)}
+:root[data-theme=light] .sitenav .sitenav-brand,:root[data-theme=light] .sitenav a:hover,:root[data-theme=light] .sitenav a[aria-current=page]{color:#12161d}
+:root[data-theme=light] .sitenav a[aria-current=page]{border-bottom-color:#5d7400}
+@view-transition{navigation:auto}
+.sitenav{view-transition-name:sitenav}
+::view-transition-old(root),::view-transition-new(root){animation-duration:180ms;animation-timing-function:ease}
+@media(prefers-reduced-motion:reduce){
+  @view-transition{navigation:none}
+  ::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}
+}
+#btn-theme{margin-left:auto;flex:none;font:inherit;color:var(--ink);cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 10px;line-height:18px;backdrop-filter:blur(8px)}
+#btn-theme:hover{border-color:var(--ink)}
+#btn-install{margin-left:auto;flex:none;font:inherit;color:var(--bg);background:var(--d);border:1px solid var(--d);border-radius:999px;padding:2px 12px;line-height:18px;cursor:pointer;font-weight:700}
+#btn-install:not([hidden])+#btn-theme{margin-left:8px}
+.wrap{max-width:74rem;margin:0 auto;padding:0 1.5rem}
+h1,h2,.card h3{font-family:var(--serif);font-weight:900;color:var(--ink)}
+h1{font-size:clamp(2rem,4.5vw,3.75rem);line-height:1.35;letter-spacing:-.025em;max-width:19em;margin:5.5rem 0 1.5rem}
+h2{font-size:clamp(1.5rem,2.8vw,2.2rem);line-height:1.4;margin:4rem 0 1.5rem}
+.intro{font-size:1.125rem;max-width:42em;margin:0 0 2.25rem;color:var(--dim)}
+.status{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.status li,.card{background:var(--panel);border:1px solid var(--line);border-radius:1.2rem;backdrop-filter:blur(12px)}
+.status li{background:none;border:0;border-left:3px solid rgba(236,230,216,.25);border-radius:0;padding:.4rem 1rem;backdrop-filter:none}
+:root[data-theme=light] .status li{border-left-color:rgba(18,22,29,.25)}
+.status b{display:block;font-family:var(--mono);font-size:.9rem;letter-spacing:.05em;text-transform:uppercase;color:var(--dim);margin-bottom:.35rem}
+.status li:first-child b{color:var(--d)}
+.status span{color:var(--dim);font-size:.95rem}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.card{display:block;padding:1.75rem;color:inherit;text-decoration:none;min-width:0}
+.cards .card:first-child{border-color:#d4f250}
+:root[data-theme=light] .cards .card:first-child{border-color:var(--d)}
+.card:hover{border-color:var(--d);background:var(--panel2)}
+.card h3{margin:0 0 .75rem;font-size:1.45rem}
+.card p{margin:0 0 1rem}
+.card .fit{color:var(--dim);font-family:var(--mono);font-size:.85rem;letter-spacing:.015em;margin:0}
+.links{margin:2rem 0 0;display:flex;gap:1rem 2rem;flex-wrap:wrap;font-size:.95rem}
+.links a:hover{color:var(--d)}
+footer{margin:3rem 0 2.5rem;color:var(--dim);font-size:.875rem}
+@media(max-width:700px){.status,.cards{grid-template-columns:1fr}.wrap{padding:0 1.25rem}h1{margin-top:3rem}.card{padding:1.4rem}h2{margin-top:3rem}}
+</style><script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<nav class="sitenav" aria-label="網站導覽"><a class="sitenav-brand" href="./">STANCE SHIFT LAB</a><a href="./" aria-current="page">首頁</a><a href="meeting/">研究計畫</a><a href="rq1/">研究故事</a><a href="demo/">案例回放</a><a href="app/">研究台預覽</a><a href="sources/application-meeting-20261020_v11.pdf">研究報告</a><a href="https://github.com/paul931130/stance-shift-lab">GitHub</a><button type="button" id="btn-install" hidden title="安裝成桌面 App，可離線開啟">安裝 App</button><button type="button" id="btn-theme" aria-label="切換深色或淺色" aria-pressed="false">◐</button></nav>
+<main class="wrap">
+<h1>多代理人辯論機制應用於投資決策</h1>
+<p class="intro">兩個 AI 代理人用同一個模型、讀同一份資料辯論，容易流於形式。本專題比較三種讓辯論真的不一樣的做法：換立場、換模型、分資訊。</p>
+<ul class="status"><li><b>RQ1 換立場</b><span>已完成 180 案</span></li><li><b>RQ2 換模型</b><span>設計完成，尚未執行</span></li><li><b>RQ3 分資訊</b><span>設計完成，尚未執行</span></li></ul>
+<h2>從哪裡開始看</h2>
+<div class="cards">
+<a class="card" href="meeting/"><h3>研究計畫（互動簡報 →）</h3><p>三個研究問題、實驗方法、目前的發現與預期結果，可以逐頁播放當簡報。</p><p class="fit">適合：想快速了解整個研究。</p></a>
+<a class="card" href="rq1/"><h3>研究故事</h3><p>用互動的方式講 RQ1：先猜哪一組比較好，再揭曉 180 案的結果。</p><p class="fit">適合：第一次接觸這個題目。</p></a>
+<a class="card" href="demo/"><h3>案例回放</h3><p>兩個真實案例（INTC、AAPL）的三輪多空辯論逐輪重播，以及 60 個交易日後的結果。</p><p class="fit">適合：想看代理人實際怎麼辯論。</p></a>
+<a class="card" href="app/"><h3>研究台預覽</h3><p>實驗系統的操作介面，唯讀展示，使用合成資料，不能新增工作。</p><p class="fit">適合：想看系統怎麼運作。</p></a>
+</div>
+<p class="links"><a href="sources/application-meeting-20261020_v11.pdf">研究報告（PDF）</a><a href="https://github.com/paul931130/stance-shift-lab">GitHub</a></p>
+<footer><p>本研究是有限的回溯比較，不是投資建議。本網站是靜態頁面，不呼叫模型、不抓行情。</p></footer>
+</main>
+<script>
+(function(){
+  var button=document.getElementById('btn-theme');
+  function sync(){button.setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='light'));}
+  sync();
+  button.addEventListener('click',function(){
+    var light=document.documentElement.dataset.theme!=='light';
+    if(light)document.documentElement.dataset.theme='light';else delete document.documentElement.dataset.theme;
+    try{localStorage.setItem('ssl-theme',light?'light':'dark');}catch(e){}
+    sync();
+  });
+})();
+</script>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});});</script>
+<script>(function(){var b=document.getElementById('btn-install'),ev=null;addEventListener('beforeinstallprompt',function(e){e.preventDefault();ev=e;b.hidden=false;});b.addEventListener('click',function(){if(!ev)return;ev.prompt();ev.userChoice.finally(function(){ev=null;b.hidden=true;});});addEventListener('appinstalled',function(){b.hidden=true;});})();</script>
+</body></html>

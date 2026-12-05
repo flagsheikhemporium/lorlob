@@ -1,0 +1,438 @@
+<!-- free signals: https://194-242-56-10.sslip.io/m/gh -->
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="多代理人辯論機制應用於投資決策的研究計畫：三個研究問題、實驗方法、RQ1 的發現，以及 RQ2、RQ3 的預期結果。">
+<script>try{if(localStorage.getItem('ssl-theme')==='light')document.documentElement.dataset.theme='light';}catch(e){}</script>
+<title>多代理人辯論機制應用於投資決策 · 研究計畫</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#06080c">
+<link rel="icon" type="image/png" sizes="192x192" href="../assets/app/icon-192.png">
+<link rel="apple-touch-icon" href="../assets/app/icon-192.png">
+<link rel="preload" href="../assets/fonts/noto-sans-tc-400-0.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="meeting.css">
+<script src="meeting.js" defer></script>
+<script type="speculationrules">{"prefetch":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"*.pdf"}}]},"eagerness":"moderate"}]}</script>
+</head>
+<body>
+<nav class="sitenav" aria-label="網站導覽"><a class="sitenav-brand" href="../">STANCE SHIFT LAB</a><a href="../">首頁</a><a href="./" aria-current="page">研究計畫</a><a href="../rq1/">研究故事</a><a href="../demo/">案例回放</a><a href="../app/">研究台預覽</a><a href="../sources/application-meeting-20261020_v11.pdf">研究報告</a><a href="https://github.com/paul931130/stance-shift-lab">GitHub</a>
+  <span class="where" id="where" aria-live="polite"></span>
+  <div class="tools">
+    <button type="button" id="btn-theme" aria-pressed="false" title="切換深色／淺色（T）" aria-label="切換深色或淺色">◐</button>
+    <button type="button" id="btn-over" aria-expanded="false" title="總覽（O）">總覽</button>
+    <button type="button" id="btn-deck" class="go" title="簡報模式（P）">▶ 簡報模式</button>
+  </div>
+</nav>
+<canvas id="field" aria-hidden="true"></canvas>
+<div class="veil" aria-hidden="true"></div>
+
+
+
+<nav class="rail" id="rail" aria-label="章節"></nav>
+
+<main id="stage">
+
+<!-- 00 -->
+<section class="scene" id="cover" data-level="1" data-field="drift" data-title="封面"
+  data-notes="〔20 秒〕介紹多代理人辯論研究：換立場、換模型、分資訊，最後請老師討論後續設計。">
+  <div class="in">
+    <p class="kicker">研究計畫 · 2026 年 11 月</p>
+    <h1>多代理人辯論機制<br>應用於投資決策</h1>
+    <p class="lede">兩個代理人用同一個模型、讀同一份資料，辯論容易流於形式。本研究比較三種讓辯論真的不一樣的做法。</p>
+  </div>
+</section>
+
+<!-- 01 -->
+<section class="scene" id="why" data-field="same" data-title="研究背景"
+  data-notes="〔45 秒〕多空辯論的效益文獻尚無定論。我們的兩個代理人用同一模型、讀同一份報告，只差提示詞，容易流於形式。">
+  <div class="in two">
+    <div>
+      <p class="kicker">01 · 研究背景</p>
+      <h2>給了兩個角色，<br>不代表有兩種想法。</h2>
+      <p>金融系統常設看多、看空角色，但辯論效益仍有爭議，且雙方往往只差提示詞。</p>
+      <p class="punch">怎樣才能讓兩個代理人<strong>真的不一樣</strong>？</p>
+      <p class="fine">Xiao et al., 2024；Du et al., 2023；Smit et al., 2023；Liang et al., 2023</p>
+    </div>
+    <ul class="same">
+      <li><span>同一個</span><b>模型</b><small>qwen3:32b</small></li>
+      <li><span>同一份</span><b>中性報告</b><small>技術、基本面、情緒、總經</small></li>
+      <li class="diff"><span>只有</span><b>提示詞</b><small>不同</small></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 02 -->
+<section class="scene" id="rqs" data-field="swap" data-title="研究問題"
+  data-notes="〔45 秒〕三種做法：換立場（RQ1，已完成）、換模型（RQ2）、分資訊（RQ3）。後兩個回應老師上次說的缺少異質性。">
+  <div class="in">
+    <p class="kicker">02 · 研究問題</p>
+    <h2>三種讓辯論不一樣的做法</h2>
+    <div class="tree">
+      <div class="root"><span>出發點</span><b>同一個模型<br>同一份資料</b><p>只改提示詞，缺乏實質異質性。</p></div>
+      <ol class="branches">
+        <li class="branch"><span class="how"><small>RQ1</small>換立場</span><span class="ask">替反方論證會更好嗎？</span><span class="tag ok">已完成</span></li>
+        <li class="branch"><span class="how"><small>RQ2</small>換模型</span><span class="ask">用不同模型會更好嗎？</span><span class="tag">尚未執行</span></li>
+        <li class="branch"><span class="how"><small>RQ3</small>分資訊</span><span class="ask">四領域分工比通才好嗎？</span><span class="tag">尚未執行</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 03 -->
+<section class="scene" id="design" data-field="fixed" data-title="C 與 D"
+  data-notes="〔75 秒〕C 三輪守原立場；D 第 2 輪交換立場、看不到對手，只能反駁自己第 1 輪，第 3 輪換回整合。按 → 逐輪示範。">
+  <div class="in">
+    <p class="kicker">03 · RQ1 的方法</p>
+    <div class="head-row">
+      <h2>換的是立場，<br>比的是整套流程。</h2>
+      <div class="seg" role="group" aria-label="切換流程">
+        <button type="button" data-arm="C" aria-pressed="true">C 固定立場</button>
+        <button type="button" data-arm="D" aria-pressed="false">D 立場交換</button>
+      </div>
+    </div>
+    <div class="arena" id="arena" data-arm="C" data-round="0">
+      <span class="ch"></span><span class="ch">第 1 輪</span><span class="ch">第 2 輪</span><span class="ch">第 3 輪</span><span class="ch">裁決</span>
+      <span class="who">代理人甲<small>原本看多</small></span>
+      <span class="nd" data-agent="0" data-r="1"></span><span class="nd" data-agent="0" data-r="2"></span><span class="nd" data-agent="0" data-r="3"></span>
+      <span class="judge" data-r="4">裁決者<small>核對證據<br>買進或賣出</small></span>
+      <span class="who mid"></span>
+      <span class="lk" data-r="1"></span><span class="lk" data-r="2"></span><span class="lk" data-r="3"></span>
+      <span class="who">代理人乙<small>原本看空</small></span>
+      <span class="nd" data-agent="1" data-r="1"></span><span class="nd" data-agent="1" data-r="2"></span><span class="nd" data-agent="1" data-r="3"></span>
+    </div>
+    <div class="arena-foot">
+      <p id="round-text" aria-live="polite"></p>
+      <div class="steps" role="group" aria-label="逐輪檢視">
+        <button type="button" data-round="0" aria-pressed="true">全貌</button>
+        <button type="button" data-round="1" aria-pressed="false">1</button>
+        <button type="button" data-round="2" aria-pressed="false">2</button>
+        <button type="button" data-round="3" aria-pressed="false">3</button>
+        <button type="button" data-round="4" aria-pressed="false">裁決</button>
+      </div>
+    </div>
+    <p class="basis"><span>依據</span><cite><b>考慮相反的可能性可減少偏誤</b>Lord et al., 1984</cite><cite><b>辯論中途交換角色</b>Liu et al., 2025</cite><cite><b>角色容易死守立場</b>Liang et al., 2023</cite></p>
+  </div>
+</section>
+
+<!-- 04 -->
+<section class="scene" id="method" data-field="swap" data-title="比較邊界"
+  data-notes="〔60 秒〕180 案，兩組都 7 次預定呼叫，代號匿名化。兩項指標 Holm 校正後都顯著才算 D 較好。D 同時改四件事，比的是整套流程。">
+  <div class="in">
+    <p class="kicker">04 · RQ1 的實驗設定</p>
+    <h2>同樣的資料，同樣 7 次預定呼叫。</h2>
+    <dl class="facts">
+      <div><dt>180</dt><dd>案例<small>9 檔美國大型股 × 20 個季末，2021–2025</small></dd></div>
+      <div><dt>60</dt><dd>個交易日<small>隔日開盤進場，60 日後開盤出場</small></dd></div>
+      <div><dt>7</dt><dd>次預定決策呼叫<small>兩組預定呼叫數對齊（Smit et al., 2023）</small></dd></div>
+      <div><dt>2</dt><dd>項主要指標<small>方向準確率（McNemar）、年化 Sharpe（Ledoit–Wolf）；兩項都顯著才算 D 較好</small></dd></div>
+    </dl>
+    <div class="bundle" data-step="1">
+      <span class="lab">D 相對於 C，同時改了</span>
+      <div class="chips"><b>立場交換</b><i>+</i><b>隔離對手</b><i>+</i><b>強制引用自己</b><i>+</i><b>驗證與重試</b></div>
+      <p>RQ1 比的是<strong>整套流程</strong>，不能說成「交換立場」單一因素的效果。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 05 -->
+<section class="scene" id="results" data-field="fixed" data-title="RQ1 結果"
+  data-notes="〔75 秒〕準確率C58.3%、D55.0%，Holm p=0.42；Sharpe 未見顯著差異。16案分歧，C對11、D對5，精確檢定p≈0.21（未校正）。">
+  <div class="in">
+    <p class="kicker">05 · 發現一：RQ1 結果</p>
+    <div class="sealed" id="sealed">
+      <h2>哪一組比較好？</h2>
+      <button type="button" class="cta" id="reveal">揭曉結果</button>
+    </div>
+    <div class="opened" id="opened" hidden>
+      <div class="head-row">
+        <h2>數字沒有支持<br>D 比 C 更好。</h2>
+        <div class="seg" role="group" aria-label="切換指標">
+          <button type="button" data-metric="acc" aria-pressed="true">方向準確率</button>
+          <button type="button" data-metric="sharpe" aria-pressed="false">年化 Sharpe</button>
+        </div>
+      </div>
+      <div class="duel">
+        <div class="side c"><span>C 固定立場</span><b id="num-c">0</b></div>
+        <div class="delta"><span>D − C</span><b id="num-d-c"></b><small id="num-p"></small></div>
+        <div class="side d"><span>D 立場交換</span><b id="num-d">0</b></div>
+      </div>
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <p class="fine" id="metric-note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 -->
+<section class="scene" id="tost" data-field="converge" data-title="不顯著 ≠ 相同"
+  data-notes="〔50 秒〕區間跨過 0 也超出 −5，不能說誰較好或等效。23–32% 是假設不一致比例 0.2–0.3 的粗估，不是實際檢定力。">
+  <div class="in two">
+    <div>
+      <p class="kicker">06 · 怎麼讀這個結果</p>
+      <h2>不顯著，<br>也不能說兩組一樣。</h2>
+      <p>把準確率差放進等效範圍（±5 個百分點）裡看。</p>
+      <ul class="verdicts">
+        <li><b>跨過 0</b>沒有證據說 D 較好或較差</li>
+        <li data-step="1"><b>下限低於 −5</b>也不能判定兩組等效</li>
+        <li data-step="2"><b>檢定力有限</b>偵測 5 個百分點的差，粗估只有 23–32%（假設情境）</li>
+      </ul>
+    </div>
+    <figure class="plot">
+      <svg viewBox="0 0 640 260" role="img" aria-label="D 減 C 的準確率差為負 3.3 個百分點，90% 區間約負 7.0 到正 0.3，等效範圍為正負 5 個百分點">
+        <rect class="band" x="180" y="40" width="280" height="150"/>
+        <text class="t-band" x="320" y="30" text-anchor="middle">等效範圍 ±5 個百分點</text>
+        <line class="axis" x1="40" y1="190" x2="600" y2="190"/>
+        <g class="ticks"><line x1="40" y1="190" x2="40" y2="198"/><line x1="180" y1="190" x2="180" y2="198"/><line x1="320" y1="190" x2="320" y2="198"/><line x1="460" y1="190" x2="460" y2="198"/><line x1="600" y1="190" x2="600" y2="198"/></g>
+        <g class="tl" text-anchor="middle"><text x="40" y="216">−10</text><text x="180" y="216">−5</text><text x="320" y="216">0</text><text x="460" y="216">+5</text><text x="600" y="216">+10</text></g>
+        <line class="zero" x1="320" y1="40" x2="320" y2="190"/>
+        <line class="ci" x1="124" y1="115" x2="328.4" y2="115"/>
+        <line class="cap" x1="124" y1="103" x2="124" y2="127"/><line class="cap" x1="328.4" y1="103" x2="328.4" y2="127"/>
+        <circle class="pt" cx="227.6" cy="115" r="8"/>
+        <text class="t-pt" x="227.6" y="92" text-anchor="middle">−3.3</text>
+        <text class="t-end" x="124" y="150" text-anchor="middle">−7.0</text><text class="t-end" x="328.4" y="150" text-anchor="middle">+0.3</text>
+        <text class="t-ax" x="320" y="246" text-anchor="middle">D − C 方向準確率差（百分點）</text>
+      </svg>
+      <figcaption>配對 90% 區間為近似值，取自 11/05 設計決策單的 RQ1 示例。</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 07 -->
+<section class="scene" id="clash" data-field="same" data-title="辯論有在辯嗎"
+  data-notes="〔100 秒〕C 組第 3 輪 63.3% 和上一輪一字不差。提案強制引用對方再反駁；試跑重複大降，準確率看不出差異。請老師決定是否採用。">
+  <div class="in">
+    <p class="kicker">07 · 發現二：辯論紀錄 <span class="tag">提案 · 待老師確認</span></p>
+    <h2>固定立場辯到第三輪，多半在重複自己。</h2>
+    <div class="split">
+      <dl class="facts duo">
+        <div><dt>63.3%</dt><dd>一字不差<small>固定立場組第 3 輪的理由和上一輪完全相同</small></dd></div>
+        <div><dt>0.6%</dt><dd>採用對方的證據<small>對方有新證據時，真的拿來用</small></dd></div>
+      </dl>
+      <figure class="plot mini">
+        <svg viewBox="0 0 520 215" role="img" aria-label="和自己上一輪的相似度：固定立場組第 2 輪 0.67、第 3 輪 0.89；立場交換組第 2 輪 0.22、第 3 輪 0.14">
+          <line class="axis" x1="60" y1="175" x2="500" y2="175"/>
+          <g class="tl" text-anchor="end"><text x="52" y="180">0</text><text x="52" y="110">0.5</text><text x="52" y="40">1</text></g>
+          <line class="grid" x1="60" y1="105" x2="500" y2="105"/><line class="grid" x1="60" y1="35" x2="500" y2="35"/>
+          <rect class="bc" x="110" y="81.2" width="62" height="93.8" rx="4"/><rect class="bd" x="182" y="144.2" width="62" height="30.8" rx="4"/>
+          <rect class="bc" x="320" y="50.4" width="62" height="124.6" rx="4"/><rect class="bd" x="392" y="155.4" width="62" height="19.6" rx="4"/>
+          <g class="val" text-anchor="middle"><text x="141" y="73">0.67</text><text x="213" y="136">0.22</text><text x="351" y="42">0.89</text><text x="423" y="147">0.14</text></g>
+          <g class="tl" text-anchor="middle"><text x="177" y="198">第 2 輪</text><text x="387" y="198">第 3 輪</text></g>
+        </svg>
+        <figcaption><span class="key kc"></span>C 固定立場　<span class="key kd"></span>D 立場交換　·　和自己上一輪的相似度（RQ1，180 案）</figcaption>
+      </figure>
+    </div>
+    <div class="bundle" data-step="1">
+      <span class="lab">提案：強制交鋒 · 三輪改成立論 → 反駁 → 結辯</span>
+      <p>第 2 輪起必須<strong>逐字引用對方一句話</strong>再反駁（D 的隔離輪除外）；和自己上一輪太像就退回重寫。</p>
+    </div>
+    <p class="fine" data-step="2">Gemini 試跑 20 案：相似度 0.57 → 0.18，採用對方證據 4% → 24%，準確率看不出差異。試跑看過 27 案的結果，正式分析另加排除這 27 案的敏感性分析。</p>
+  </div>
+</section>
+
+<!-- 08 -->
+<section class="scene" id="rq2" data-field="hetero" data-title="RQ2 模型異質"
+  data-notes="〔80 秒〕雙方用不同模型。先比異質與同質 C，再比異質時 D 減 C 是否比同質時大，即 Δ。AB、BA 都跑，抵銷誰當看多的影響。">
+  <div class="in two">
+    <div>
+      <p class="kicker">08 · RQ2 的方法</p>
+      <h2>雙方用不同的模型，<br>結果會不一樣嗎？</h2>
+      <p class="formula">Δ = (D − C)<sub>異質</sub> − (D − C)<sub>同質</sub></p>
+      <ul class="verdicts">
+        <li><b>為什麼</b>同一個模型扮演雙方，可能有相同的盲點</li>
+        <li><b>怎麼做</b>A = qwen3:32b、B = gemma3:27b；四種指派各跑 C 與 D，每個條件三個 seed</li>
+        <li data-step="1"><b>限制</b>結果只適用這一組 A、B</li>
+      </ul>
+      <p class="basis"><span>依據</span><cite><b>不同模型可以互補</b>Zhang et al., 2025</cite><cite><b>多模型提案再整合</b>Wang et al., 2024</cite></p>
+    </div>
+    <div>
+      <div class="matrix" id="matrix" role="group" aria-label="模型配置">
+        <span class="mh"></span><span class="mh">看空 = A</span><span class="mh">看空 = B</span>
+        <span class="mh">看多 = A</span>
+        <button type="button" data-cell="AA" aria-pressed="true"><b>AA</b><small>同質基準</small></button>
+        <button type="button" data-cell="AB" aria-pressed="false"><b>AB</b><small>異質</small></button>
+        <span class="mh">看多 = B</span>
+        <button type="button" data-cell="BA" aria-pressed="false"><b>BA</b><small>異質</small></button>
+        <button type="button" data-cell="BB" aria-pressed="false"><b>BB</b><small>同質控制</small></button>
+      </div>
+      <p class="panel slim" id="matrix-text" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<!-- 09 -->
+<section class="scene" id="rq3" data-field="domains" data-title="RQ3 領域分工"
+  data-notes="〔80 秒〕四領域各自辯論再整合，只跑固定立場。點 C、C_budget、C_partition 三個對照，分別比較整體架構、同呼叫數配置、切分後直接裁決。">
+  <div class="in">
+    <p class="kicker">09 · RQ3 的方法</p>
+    <h2>四個領域各自辯論，<br>比一個通才辯論好嗎？</h2>
+    <div class="pipe" aria-hidden="true">
+      <div class="doms"><span>技術面</span><span>基本面</span><span>情緒面</span><span>總經面</span></div>
+      <i>→</i><div class="box">各自多空辯論<small>三輪 × 四個領域</small></div>
+      <i>→</i><div class="box">Domain View<small>每個領域一個觀點</small></div>
+      <i>→</i><div class="box hot">Final Aggregator<small>整合成一個決策</small></div>
+      <i>→</i><div class="box">Gatekeeper<small>與 RQ1 相同</small></div>
+    </div>
+    <div class="arms">
+      <div class="seg col" role="group" aria-label="RQ3 的四個組別" id="arms">
+        <button type="button" data-rq3="C_domain" aria-pressed="true">C_domain</button>
+        <button type="button" data-rq3="C" aria-pressed="false">C 通才</button>
+        <button type="button" data-rq3="C_budget" aria-pressed="false">C_budget</button>
+        <button type="button" data-rq3="C_partition" aria-pressed="false">C_partition</button>
+      </div>
+      <div class="panel" id="arm-text" aria-live="polite"></div>
+    </div>
+    <p class="basis"><span>依據</span><cite><b>依領域分工的金融代理人</b>Yang et al., 2024</cite><cite><b>協作結構影響決策</b>Chen et al., 2023</cite><cite><b>缺少受控比較</b>本研究補上</cite></p>
+  </div>
+</section>
+
+<!-- 10 -->
+<section class="scene" id="expect" data-field="hetero" data-title="預期結果"
+  data-notes="〔45 秒〕這頁是依文獻寫的預期，不是結果。判定規則在登記前鎖定。">
+  <div class="in">
+    <p class="kicker">10 · 預期結果 <span class="tag">依文獻推測，不是結果</span></p>
+    <h2>預期論點會拉開，績效靠對照組檢驗。</h2>
+    <ol class="cards pair">
+      <li><span class="q">RQ2 · 換模型</span><b>論點差異變大；績效是否改善待檢驗</b>
+        <ul class="scen">
+          <li><i>異質 C ＞ 同質 C</i>固定立場下，異質配置表現較好</li>
+          <li><i>Δ ＞ 0</i>異質配置下，D 相對 C 的差距較大</li>
+          <li><i>都沒有差</i>未見明確的績效差異</li>
+        </ul>
+        <p class="basis"><cite><b>論證品質好不等於 Sharpe 高</b>Huang et al., 2026</cite></p></li>
+      <li data-step="1"><span class="q">RQ3 · 分資訊</span><b>分工可能改變績效；來源要靠對照組辨別</b>
+        <ul class="scen">
+          <li><i>勝過通才與兩個對照</i>領域辯論整體流程較好</li>
+          <li><i>勝過通才，和 C_budget 接近</i>優勢可能來自呼叫數</li>
+          <li><i>和通才接近</i>未見分工帶來明確差異</li>
+        </ul>
+        <p class="basis"><cite><b>比較要對齊呼叫數</b>Smit et al., 2023</cite></p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 11 -->
+<section class="scene" id="end" data-level="1" data-field="calm" data-title="結論"
+  data-notes="〔25 秒〕D 的整套流程改變了辯論內容，但沒有取得準確率改善的證據。接著請老師給意見。">
+  <div class="in">
+    <p class="kicker">11 · 結論</p>
+    <h1 class="closing">D 的整套流程改變了辯論內容，<br>但沒有取得準確率改善的證據。</h1>
+    <p class="lede">RQ2、RQ3 目前只有設計，還沒有結果。</p>
+    <p class="next-step">下一步：模型資格檢查、三案 pilot、事前登記，再跑 RQ2 與 RQ3。</p>
+    <nav class="links" aria-label="延伸閱讀">
+      <a href="../sources/application-meeting-20261020_v11.pdf">研究報告 v11（PDF）</a>
+      <a href="../">首頁</a>
+      <a href="../rq1/">研究故事</a>
+      <a href="../demo/">逐輪案例展示</a>
+      <a href="../app/">研究台唯讀展示</a>
+      <a href="https://github.com/paul931130/stance-shift-lab">GitHub</a>
+    </nav>
+    <p class="fine">數值依報告 v11 四捨五入；本頁為靜態展示，不呼叫模型。</p>
+  </div>
+</section>
+
+<!-- 12 -->
+<section class="scene" id="open" data-field="calm" data-title="想請教的問題"
+  data-notes="〔140 秒〕請老師決定：一、採用強制交鋒嗎；二、三個問題並列、RQ3 不看立場交換可以嗎；三、只報區間與等效檢定夠嗎。">
+  <div class="in">
+    <p class="kicker">12 · 想請教的問題</p>
+    <h2>想請老師給意見的三件事。</h2>
+    <ol class="asks">
+      <li><b>要不要採用強制交鋒</b><p>建議 RQ2、RQ3 都用。代價是機制在看過 27 案的結果後才定。</p></li>
+      <li><b>三個問題並列可以嗎</b><p>換立場、換模型、分資訊三種做法並列；RQ3 不看立場交換。</p></li>
+      <li><b>檢定力不足、樣本又看過</b><p>打算報信賴區間與等效檢定，標為探索性回溯。這樣夠嗎？</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 13 -->
+<section class="scene" id="map" data-field="converge" data-title="備用：分歧地圖"
+  data-notes="〔備用〕180 格只有 16 格亮：這 16 案 C、D 方向不同。點 INTC 2024-03 和 AAPL 2023-03 講兩個相反的例子。">
+  <div class="in two wide-left">
+    <div>
+      <p class="kicker">備用 · 分歧在哪裡</p>
+      <h2>180 案裡，只有 16 案<br>兩組看法不同。</h2>
+      <div class="grid-wrap">
+        <div class="grid" id="grid" role="group" aria-label="180 個案例，亮起的是 C 與 D 方向不同的案例"></div>
+        <div class="years" aria-hidden="true"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span></div>
+      </div>
+      <div class="seg small" role="group" aria-label="篩選分歧案例">
+        <button type="button" data-win="all" aria-pressed="true">全部 16</button>
+        <button type="button" data-win="C" aria-pressed="false">C 對 11</button>
+        <button type="button" data-win="D" aria-pressed="false">D 對 5</button>
+      </div>
+    </div>
+    <aside class="panel" id="case-panel" aria-live="polite"></aside>
+  </div>
+</section>
+
+<!-- 14 -->
+<section class="scene" id="progress" data-field="pipeline" data-title="備用：下一步"
+  data-notes="〔備用〕已完成：三個程式問題修正（499 項測試 0 失敗）、實驗室 GPU 連線與 pilot 自動驗收、Gemini 交鋒試跑、等效檢定輸出。還沒做：正式模型（qwen3:32b、gemma3:27b）的資格檢查、pilot、登記。">
+  <div class="in">
+    <p class="kicker">備用 · 下一步</p>
+    <h2>程式就緒，<br>正式模型還沒開跑。</h2>
+    <div class="track">
+      <span class="here">目前在這裡</span>
+      <ol>
+        <li>確認機制、開通道<small>交鋒定案，核對兩個模型權重</small></li>
+        <li>模型資格<small>A、B 記憶探針與 canary</small></li>
+        <li>三案 pilot<small>真實模型，只看完整性</small></li>
+        <li>驗收與凍結<small>重做離線封裝</small></li>
+        <li>事前登記<small>鎖報告庫與分析計畫</small></li>
+        <li>RQ2 正式<small>seed 905 → 906、907</small></li>
+        <li>RQ3 正式<small>C、C_domain 先跑</small></li>
+        <li>D_noswap<small>探索性消融</small></li>
+      </ol>
+    </div>
+    <p class="fine">D_noswap：保留 D 的其他機制，只拿掉換立場，用來拆出立場交換本身的效果。</p>
+  </div>
+</section>
+
+<!-- 15 -->
+<section class="scene" id="refs" data-field="calm" data-title="備用：參考文獻"
+  data-notes="〔備用〕完整書目見研究報告 v11。">
+  <div class="in">
+    <p class="kicker">備用 · 參考文獻</p>
+    <h2>參考文獻</h2>
+    <ol class="refs">
+      <li>Chen, W., et al. (2023). AgentVerse: Facilitating multi-agent collaboration and exploring emergent behaviors. arXiv:2308.10848.</li>
+      <li>Du, Y., et al. (2023). Improving factuality and reasoning in language models through multiagent debate. arXiv:2305.14325.</li>
+      <li>Glasserman, P., &amp; Lin, C. (2023). Assessing look-ahead bias in stock return predictions generated by GPT sentiment analysis. arXiv:2309.17322.</li>
+      <li>Huang, J., et al. (2026). Multi-agent debate for explainable trading. arXiv:2609.29701.</li>
+      <li>Ledoit, O., &amp; Wolf, M. (2008). Robust performance hypothesis testing with the Sharpe ratio. Journal of Empirical Finance, 15.</li>
+      <li>Liang, T., et al. (2023). Encouraging divergent thinking in large language models through multi-agent debate. arXiv:2305.19118.</li>
+      <li>Liu, Z., et al. (2025). Uncertainty-aware role-switching debate: Improving truthfulness in large language models.</li>
+      <li>Lord, C. G., Lepper, M. R., &amp; Preston, E. (1984). Considering the opposite: A corrective strategy for social judgment. Journal of Personality and Social Psychology, 47(6).</li>
+      <li>Smit, A., et al. (2023). Should we be going MAD? A look at multi-agent debate strategies for LLMs. arXiv:2311.17371.</li>
+      <li>Wang, J., et al. (2024). Mixture-of-Agents enhances large language model capabilities. arXiv:2406.04692.</li>
+      <li>Xiao, Y., et al. (2024). TradingAgents: Multi-agents LLM financial trading framework. arXiv:2412.20138.</li>
+      <li>Yang, H., et al. (2024). FinRobot: An open-source AI agent platform for financial applications using large language models. arXiv:2405.14767.</li>
+      <li>Zhang, H., et al. (2025). Stop overvaluing multi-agent debate: We must rethink evaluation and embrace model heterogeneity. arXiv:2502.08788.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<footer class="hud" id="hud" aria-label="簡報控制">
+  <button type="button" id="hud-prev" aria-label="上一步">‹</button>
+  <span class="count" id="hud-count"></span>
+  <span class="ttl" id="hud-title"></span>
+  <div class="keys" role="group" aria-label="簡報工具">
+    <button type="button" id="hud-notes" aria-pressed="false" title="提示（N）">提示</button>
+    <button type="button" id="hud-over" aria-expanded="false" title="總覽（O）">總覽</button>
+    <button type="button" id="hud-theme" aria-pressed="false" title="主題（T）">主題</button>
+    <button type="button" id="hud-field" aria-pressed="true" title="背景（B）">背景</button>
+    <button type="button" id="hud-exit" title="離開（Esc）">離開</button>
+  </div>
+  <button type="button" class="clock" id="hud-clock" aria-label="計時器，點擊歸零" title="點一下歸零">00:00</button>
+  <button type="button" id="hud-next" aria-label="下一步">›</button>
+  <i class="prog" id="hud-prog"></i>
+</footer>
+<aside class="notes" id="notes" hidden></aside>
+<div class="over" id="over" hidden role="dialog" aria-label="總覽"><ol id="over-list"></ol></div>
+<script>if('serviceWorker' in navigator)addEventListener('load',function(){navigator.serviceWorker.register('../sw.js',{scope:'../'}).catch(function(){});});</script>
+</body>
+</html>
